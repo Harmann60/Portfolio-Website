@@ -100,8 +100,8 @@ export default function ProjectsSection() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs tracking-widest text-indigo-400 uppercase">
-              02 // Selected Work
+            <p className="font-mono text-xs tracking-widest text-sky-400 uppercase">
+              02 // Summit Works
             </p>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">
               Featured Projects

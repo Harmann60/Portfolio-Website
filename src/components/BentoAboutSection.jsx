@@ -78,11 +78,11 @@ export default function BentoAboutSection() {
           className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
-            <p className="font-mono text-xs tracking-widest text-indigo-400 uppercase">
-              01 // About &amp; Capabilities
+            <p className="font-mono text-xs tracking-widest text-sky-400 uppercase">
+              01 // Basecamp &amp; Capabilities
             </p>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              Crafted in the details.
+              Crafted for high altitude.
             </h2>
           </div>
           <p className="max-w-sm text-sm text-zinc-400">

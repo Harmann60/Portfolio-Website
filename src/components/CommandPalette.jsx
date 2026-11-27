@@ -3,7 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Copy, Github, Search, Sparkles, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
-export default function CommandPalette({ isOpen, onClose, onToggle3D, interactive3D }) {
+export default function CommandPalette({
+  isOpen,
+  onClose,
+  onToggle3D,
+  interactive3D,
+  onNavigate,
+}) {
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -13,16 +19,20 @@ export default function CommandPalette({ isOpen, onClose, onToggle3D, interactiv
 
   const jumpTo = (id) => {
     onClose();
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigate) {
+      onNavigate(`#${id}`);
+    } else {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const actions = [
-    { id: 'hero', label: 'Go to Home', group: 'Navigate', run: () => jumpTo('hero') },
-    { id: 'about', label: 'Go to About & Bento Grid', group: 'Navigate', run: () => jumpTo('about') },
-    { id: 'projects', label: 'Go to Featured Projects', group: 'Navigate', run: () => jumpTo('projects') },
-    { id: 'experience', label: 'Go to Experience', group: 'Navigate', run: () => jumpTo('experience') },
-    { id: 'contact', label: 'Go to Contact', group: 'Navigate', run: () => jumpTo('contact') },
+    { id: 'hero', label: 'Go to Summit (Home)', group: 'Navigate', run: () => jumpTo('hero') },
+    { id: 'about', label: 'Go to Basecamp & Bento Grid', group: 'Navigate', run: () => jumpTo('about') },
+    { id: 'projects', label: 'Go to Summit Works (Projects)', group: 'Navigate', run: () => jumpTo('projects') },
+    { id: 'experience', label: 'Go to The Ascent (Experience)', group: 'Navigate', run: () => jumpTo('experience') },
+    { id: 'contact', label: 'Go to Basecamp Radio (Contact)', group: 'Navigate', run: () => jumpTo('contact') },
     {
       id: 'copy-email',
       label: copied ? 'Email Copied!' : `Copy Email (${PORTFOLIO_DATA.email})`,
@@ -80,22 +90,22 @@ export default function CommandPalette({ isOpen, onClose, onToggle3D, interactiv
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-zinc-950 shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-slate-950 shadow-2xl"
           >
             <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-              <Search className="h-4 w-4 text-zinc-400" />
+              <Search className="h-4 w-4 text-slate-400" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command or section..."
-                className="w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none"
+                className="w-full bg-transparent text-sm text-white placeholder-slate-500 outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1 text-zinc-400 hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -103,7 +113,7 @@ export default function CommandPalette({ isOpen, onClose, onToggle3D, interactiv
 
             <div className="max-h-72 overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <p className="px-4 py-6 text-center text-xs text-zinc-500">No matching commands.</p>
+                <p className="px-4 py-6 text-center text-xs text-slate-500">No matching commands.</p>
               ) : (
                 filtered.map((item) => {
                   const Icon = item.icon || ArrowRight;
@@ -112,13 +122,13 @@ export default function CommandPalette({ isOpen, onClose, onToggle3D, interactiv
                       key={item.id}
                       type="button"
                       onClick={item.run}
-                      className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm text-zinc-200 transition hover:bg-white/10 hover:text-white"
+                      className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm text-slate-200 transition hover:bg-white/10 hover:text-white"
                     >
                       <span className="flex items-center gap-2.5">
-                        <Icon className="h-4 w-4 text-indigo-400" />
+                        <Icon className="h-4 w-4 text-sky-400" />
                         {item.label}
                       </span>
-                      <span className="font-mono text-[10px] text-zinc-500">{item.group}</span>
+                      <span className="font-mono text-[10px] text-slate-500">{item.group}</span>
                     </button>
                   );
                 })

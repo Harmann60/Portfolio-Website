@@ -12,8 +12,8 @@ export default function ExperienceSection() {
           transition={{ duration: 0.6 }}
           className="mb-14"
         >
-          <p className="font-mono text-xs tracking-widest text-indigo-400 uppercase">
-            03 // Journey
+          <p className="font-mono text-xs tracking-widest text-sky-400 uppercase">
+            03 // The Ascent
           </p>
           <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Experience &amp; Craft

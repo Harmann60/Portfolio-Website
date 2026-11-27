@@ -44,13 +44,13 @@ export default function ContactSection() {
             {/* Left Info */}
             <div className="flex flex-col justify-between gap-8">
               <div>
-                <p className="font-mono text-xs tracking-widest text-indigo-400 uppercase">
-                  04 // Contact
+                <p className="font-mono text-xs tracking-widest text-sky-400 uppercase">
+                  04 // Basecamp Radio
                 </p>
                 <h2 className="font-display mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-                  Let&apos;s build something{' '}
-                  <span className="bg-gradient-to-r from-indigo-400 to-sky-300 bg-clip-text text-transparent">
-                    extraordinary.
+                  Ready for the next{' '}
+                  <span className="bg-gradient-to-r from-sky-300 to-emerald-300 bg-clip-text text-transparent">
+                    ascent.
                   </span>
                 </h2>
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
