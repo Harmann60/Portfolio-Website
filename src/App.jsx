@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import Hero3DCanvas from './components/Hero3DCanvas';
+import MountainClimbScene from './components/MountainClimbScene';
+import ElevationTracker from './components/ElevationTracker';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import BentoAboutSection from './components/BentoAboutSection';
@@ -10,9 +13,10 @@ import ExperienceSection from './components/ExperienceSection';
 import ContactSection from './components/ContactSection';
 import CommandPalette from './components/CommandPalette';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function App() {
   const [commandOpen, setCommandOpen] = useState(false);
-  const [interactive3D, setInteractive3D] = useState(true);
   const lenisRef = useRef(null);
 
   const { scrollYProgress } = useScroll();
@@ -22,7 +26,7 @@ export default function App() {
     restDelta: 0.001,
   });
 
-  // Initialize Lenis smooth scrolling
+  // Sync Lenis smooth scroll with GSAP ScrollTrigger
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
@@ -35,15 +39,16 @@ export default function App() {
     });
     lenisRef.current = lenis;
 
-    let rafId = 0;
-    function raf(time) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const tick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -51,7 +56,7 @@ export default function App() {
 
   const scrollToTarget = useCallback((target) => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { duration: 1.3 });
+      lenisRef.current.scrollTo(target, { duration: 1.35 });
     } else {
       const el = document.querySelector(target);
       if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -79,21 +84,18 @@ export default function App() {
         className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400"
       />
 
-      {/* Alpine Aurora + Midnight Mist Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(56,189,248,0.14),_transparent_50%),radial-gradient(ellipse_at_top_left,_rgba(16,185,129,0.08),_transparent_45%)]"
-      />
-      <div aria-hidden="true" className="noise-overlay pointer-events-none fixed inset-0 z-0" />
+      {/* Subtle grain overlay */}
+      <div aria-hidden="true" className="noise-overlay pointer-events-none fixed inset-0 z-[1]" />
 
-      {/* Interactive 3D Alpine Mountain Range */}
-      <Hero3DCanvas interactive={interactive3D} />
+      {/* GSAP ScrollTrigger Multi-Layer Mountain Climb Scene */}
+      <MountainClimbScene />
+
+      {/* Live Altimeter / Climb Progress HUD */}
+      <ElevationTracker onNavigate={scrollToTarget} />
 
       {/* Floating Glass Navbar */}
       <Navbar
         onOpenCommand={() => setCommandOpen(true)}
-        interactive3D={interactive3D}
-        onToggle3D={() => setInteractive3D((v) => !v)}
         onNavigate={scrollToTarget}
       />
 
@@ -110,8 +112,6 @@ export default function App() {
       <CommandPalette
         isOpen={commandOpen}
         onClose={() => setCommandOpen(false)}
-        interactive3D={interactive3D}
-        onToggle3D={() => setInteractive3D((v) => !v)}
         onNavigate={scrollToTarget}
       />
     </div>

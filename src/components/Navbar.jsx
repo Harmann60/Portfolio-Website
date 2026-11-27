@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Command, Mountain, Sparkles } from 'lucide-react';
+import { Command, Mountain } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
 const NAV_ITEMS = [
-  { id: 'hero', label: 'Summit' },
-  { id: 'about', label: 'Basecamp' },
+  { id: 'hero', label: 'Basecamp' },
+  { id: 'about', label: 'Timberline' },
   { id: 'projects', label: 'Work' },
   { id: 'experience', label: 'Ascent' },
-  { id: 'contact', label: 'Radio' },
+  { id: 'contact', label: 'Summit' },
 ];
 
-export default function Navbar({ onOpenCommand, interactive3D, onToggle3D, onNavigate }) {
+export default function Navbar({ onOpenCommand, onNavigate }) {
   const [activeSection, setActiveSection] = useState('hero');
   const [scrolled, setScrolled] = useState(false);
 
@@ -88,20 +88,6 @@ export default function Navbar({ onOpenCommand, interactive3D, onToggle3D, onNav
         </div>
 
         <div className="hidden h-4 w-px bg-white/10 sm:block" />
-
-        <button
-          type="button"
-          onClick={onToggle3D}
-          title={interactive3D ? 'Pause 3D mouse tracking' : 'Enable 3D mouse tracking'}
-          className={`flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium transition ${
-            interactive3D
-              ? 'border border-sky-400/30 bg-sky-500/15 text-sky-300'
-              : 'border border-transparent text-slate-400 hover:text-slate-200'
-          }`}
-        >
-          <Sparkles className="h-3.5 w-3.5" />
-          <span className="hidden md:inline">3D</span>
-        </button>
 
         <button
           type="button"

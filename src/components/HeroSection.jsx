@@ -122,31 +122,9 @@ export default function HeroSection({ onNavigate }) {
             className="mt-16 flex items-center gap-3 font-mono text-xs text-slate-400"
           >
             <span className="inline-block h-px w-8 bg-sky-400/50" />
-            <span>Scroll with Lenis or move cursor to glide across the 3D alpine ridges</span>
+            <span>Scroll to ascend from Basecamp (2,100m) to the Summit (8,848m)</span>
           </motion.div>
         </motion.div>
-      </div>
-
-      {/* Layered Foreground Mountain Silhouette */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden"
-      >
-        <svg
-          viewBox="0 0 1440 240"
-          fill="none"
-          preserveAspectRatio="none"
-          className="h-28 w-full sm:h-40 lg:h-48"
-        >
-          <path
-            d="M0 240L0 170L160 110L310 165L520 75L710 155L920 55L1140 145L1310 95L1440 140V240H0Z"
-            fill="rgba(15, 23, 42, 0.55)"
-          />
-          <path
-            d="M0 240L0 195L210 135L420 190L640 105L860 180L1060 90L1280 175L1440 130V240H0Z"
-            fill="rgba(6, 9, 15, 0.9)"
-          />
-        </svg>
       </div>
     </section>
   );

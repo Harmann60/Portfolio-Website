@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Copy, Github, Search, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Copy, Github, Search, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
 export default function CommandPalette({
   isOpen,
   onClose,
-  onToggle3D,
-  interactive3D,
   onNavigate,
 }) {
   const [query, setQuery] = useState('');
@@ -46,16 +44,6 @@ export default function CommandPalette({
         } catch {
           // ignore
         }
-      },
-    },
-    {
-      id: 'toggle-3d',
-      label: interactive3D ? 'Pause 3D Mouse Tracking' : 'Enable 3D Mouse Tracking',
-      group: 'Actions',
-      icon: Sparkles,
-      run: () => {
-        onToggle3D();
-        onClose();
       },
     },
     {

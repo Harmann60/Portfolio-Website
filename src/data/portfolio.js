@@ -21,7 +21,7 @@ export const PORTFOLIO_DATA = {
     headlineLine2: "Peaks Built to",
     headlineAccent: "Endure.",
     description:
-      "I combine procedural 3D terrain, buttery Lenis scroll physics, and resilient full-stack architecture to craft web experiences that feel like standing at the summit.",
+      "I combine GSAP scroll-driven alpine parallax, buttery Lenis physics, and resilient full-stack architecture to craft web experiences that feel like an expedition to the summit.",
   },
 
   bento: {
