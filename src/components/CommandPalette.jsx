@@ -10,10 +10,11 @@ export default function CommandPalette({ menu, paused, onPause }) {
     label.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
-    <dialog className="palette" ref={menu} aria-label="Navigation"
+    <dialog data-lenis-prevent className="palette" ref={menu} aria-label="Navigation"
       onClose={() => setQuery('')} onClick={e => { if (e.target === menu.current) close(); }}>
       <div>
         <button className="round close" onClick={close} aria-label="Close menu"><X /></button>
+        <p className="label">Navigation</p>
         <input type="search" placeholder="Find a link" aria-label="Find a link" value={query}
           onChange={e => setQuery(e.target.value)}
           onKeyDown={e => {

@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, MapPin, Menu } from 'lucide-react';
-import gsap from 'gsap';
 import { sections } from '../data/portfolio';
 import Sound from './Sound';
 
@@ -18,22 +17,12 @@ function LocalTime() {
 }
 
 export default function HeroSection({ openMenu, paused }) {
-  const hero = useRef(null);
-  useEffect(() => {
-    const motion = gsap.matchMedia();
-    motion.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.title span', { yPercent: 105, duration: 1.05, ease: 'power4.out', stagger: 0.09 });
-      gsap.from('.role', { y: 8, opacity: 0, duration: 0.75, delay: 0.3 });
-    }, hero);
-    return () => motion.revert();
-  }, []);
-
   return (
-    <section className={paused ? 'hero paused' : 'hero'} id="hero" ref={hero} aria-labelledby="name">
+    <section className={paused ? 'hero paused' : 'hero'} id="hero" aria-labelledby="name">
       <img src="./himalayas.webp" fetchPriority="high" alt="" className="landscape" />
       <div className="snow" aria-hidden="true" />
       <header className="masthead">
-        <a href="#hero" aria-label="Harman Jassal home"><img src="./peaks.svg" alt="" width="58" /></a>
+        <a href="#hero" aria-label="Harman Jassal home"><img src="./son.svg" alt="Son Heung-min’s camera celebration" width="58" /></a>
         <nav aria-label="Main">
           {sections.slice(1).map(({ id, label }) => (
             <a key={id} href={'#' + id}>{label}{id === 'contact' && <ArrowUpRight size={16} />}</a>
@@ -44,7 +33,7 @@ export default function HeroSection({ openMenu, paused }) {
       </header>
       <div className="hero-type">
         <p className="role label">Full-Stack Developer</p>
-        <h1 className="title" id="name"><span>Harman</span>{' '}<span>Jassal</span></h1>
+        <h1 className="title" id="name"><span className="first">Harman</span>{' '}<span className="last">Jassal</span></h1>
       </div>
       <div className="hero-base">
         <div className="location">
