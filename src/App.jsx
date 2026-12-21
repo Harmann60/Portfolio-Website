@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu } from 'lucide-react';
+import useMotion from './useMotion';
 import HeroSection from './components/HeroSection';
 import ProjectsSection from './components/ProjectsSection';
 import ContactSection from './components/ContactSection';
 import CommandPalette from './components/CommandPalette';
 
 export default function App() {
+  useMotion();
   const menu = useRef(null);
   const [away, setAway] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -33,6 +35,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#projects">Skip to work</a>
+      <div className="reading-progress" aria-hidden="true" />
       <main>
         <HeroSection openMenu={openMenu} paused={paused} />
         <ProjectsSection />
@@ -42,7 +45,7 @@ export default function App() {
             <p className="intro">I grew up in Himachal Pradesh. Now I study computer science at Symbiosis Institute of Technology in Pune.</p>
             <div className="bio">
               <p>I like working on problems close to home. With ReLink, that meant asking how a road crew could get a village connected to a hospital sooner. With SIT Student Kit, it meant helping first-years find their way around my campus.</p>
-              <p>I build interfaces in React and write APIs in Python and Node.js. When I’m away from web projects, I’m usually solving a problem in C++ or watching Tottenham play.</p>
+              <p>I build interfaces in React and write APIs in Python and Node.js. When I’m away from web projects, I’m usually solving a problem in C++ or watching Tottenham play. The logo is a nod to Son Heung-min’s camera celebration.</p>
             </div>
           </div>
         </section>
