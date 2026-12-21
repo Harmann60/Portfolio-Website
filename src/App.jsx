@@ -1,119 +1,55 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import MountainClimbScene from './components/MountainClimbScene';
-import ElevationTracker from './components/ElevationTracker';
-import Navbar from './components/Navbar';
+import { useEffect, useRef, useState } from 'react';
+import { Menu } from 'lucide-react';
 import HeroSection from './components/HeroSection';
-import BentoAboutSection from './components/BentoAboutSection';
 import ProjectsSection from './components/ProjectsSection';
-import ExperienceSection from './components/ExperienceSection';
 import ContactSection from './components/ContactSection';
 import CommandPalette from './components/CommandPalette';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function App() {
-  const [commandOpen, setCommandOpen] = useState(false);
-  const lenisRef = useRef(null);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
-  // Sync Lenis smooth scroll with GSAP ScrollTrigger
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const lenis = new Lenis({
-      duration: 1.25,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-    });
-    lenisRef.current = lenis;
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const tick = (time) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
-  const scrollToTarget = useCallback((target) => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { duration: 1.35 });
-    } else {
-      const el = document.querySelector(target);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, []);
+  const menu = useRef(null);
+  const [away, setAway] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const openMenu = () => menu.current.showModal();
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setCommandOpen((prev) => !prev);
-      } else if (e.key === 'Escape') {
-        setCommandOpen(false);
+    const observer = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting));
+    observer.observe(document.querySelector('.masthead'));
+    function shortcut(event) {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
+      event.preventDefault();
+      if (menu.current.open) menu.current.close();
+      else if (!document.querySelector('dialog[open]')) {
+        openMenu();
+        menu.current.querySelector('input').focus();
       }
+    }
+    window.addEventListener('keydown', shortcut);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('keydown', shortcut);
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#06090f] text-slate-100">
-      {/* Top Scroll Progress Bar */}
-      <motion.div
-        style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400"
-      />
-
-      {/* Subtle grain overlay */}
-      <div aria-hidden="true" className="noise-overlay pointer-events-none fixed inset-0 z-[1]" />
-
-      {/* GSAP ScrollTrigger Multi-Layer Mountain Climb Scene */}
-      <MountainClimbScene />
-
-      {/* Live Altimeter / Climb Progress HUD */}
-      <ElevationTracker onNavigate={scrollToTarget} />
-
-      {/* Floating Glass Navbar */}
-      <Navbar
-        onOpenCommand={() => setCommandOpen(true)}
-        onNavigate={scrollToTarget}
-      />
-
-      {/* Main Content */}
-      <main className="relative z-10">
-        <HeroSection onNavigate={scrollToTarget} />
-        <BentoAboutSection />
+    <>
+      <a className="skip" href="#projects">Skip to work</a>
+      <main>
+        <HeroSection openMenu={openMenu} paused={paused} />
         <ProjectsSection />
-        <ExperienceSection />
-        <ContactSection />
+        <section className="about wrap" id="about" aria-labelledby="about-title">
+          <h2 className="label" id="about-title">About me</h2>
+          <div>
+            <p className="intro">I grew up in Himachal Pradesh. Now I study computer science at Symbiosis Institute of Technology in Pune.</p>
+            <div className="bio">
+              <p>I like working on problems close to home. With ReLink, that meant asking how a road crew could get a village connected to a hospital sooner. With SIT Student Kit, it meant helping first-years find their way around my campus.</p>
+              <p>I build interfaces in React and write APIs in Python and Node.js. When I’m away from web projects, I’m usually solving a problem in C++ or watching Tottenham play.</p>
+            </div>
+          </div>
+        </section>
       </main>
-
-      {/* Cmd+K Quick Command Palette */}
-      <CommandPalette
-        isOpen={commandOpen}
-        onClose={() => setCommandOpen(false)}
-        onNavigate={scrollToTarget}
-      />
-    </div>
+      <ContactSection />
+      {away && <button className="floating round" onClick={openMenu} aria-label="Open menu"><Menu /></button>}
+      <CommandPalette menu={menu} paused={paused} onPause={() => setPaused(!paused)} />
+    </>
   );
 }
