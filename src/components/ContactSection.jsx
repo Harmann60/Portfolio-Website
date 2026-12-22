@@ -34,7 +34,7 @@ export default function ContactSection() {
       <div className="foot">
         <small>© {new Date().getFullYear()} Harman Jassal</small>
         <a className="inline-link" href={github}>GitHub <ArrowUpRight /></a>
-        <a className="inline-link" href="#hero">Back to top <ArrowUp /></a>
+        <a className="inline-link" href="#root">Back to top <ArrowUp /></a>
       </div>
     </footer>
   );

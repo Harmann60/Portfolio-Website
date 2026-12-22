@@ -21,13 +21,13 @@ export default function CommandPalette({ menu, paused, onPause }) {
             if (e.key === 'Enter') menu.current.querySelector('nav a')?.click();
           }} />
         <nav aria-label="Quick links">
-          {matches.map(({ id, label }) => (
-            <a key={id} onClick={close} href={id === 'github' ? github : '#' + id}>{label} <ArrowUpRight /></a>
+          {matches.map(({ id, label, href }) => (
+            <a key={id} onClick={close} href={href || github}>{label} <ArrowUpRight /></a>
           ))}
           {!matches.length && <p>No matching links</p>}
         </nav>
         <div className="email"><a href={'mailto:' + email}>{email}</a><CopyEmail /></div>
-        <button className="pause" onClick={onPause}>{paused ? 'Resume snowfall' : 'Pause snowfall'}</button>
+        {onPause && <button className="pause" onClick={onPause}>{paused ? 'Resume snowfall' : 'Pause snowfall'}</button>}
       </div>
     </dialog>
   );

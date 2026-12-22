@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, List, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, List } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { github, projects } from '../data/portfolio';
 
-function useGallery(track, gallery) {
+function useGallery(track, gallery, filter) {
   const [edges, setEdges] = useState({ start: true, end: false });
   useLayoutEffect(() => {
     const rail = track.current;
@@ -49,7 +49,7 @@ function useGallery(track, gallery) {
       rail.classList.remove('dragging');
     }
     function blockDragClick(e) {
-      if (dragged && e.detail) e.stopPropagation();
+      if (dragged && e.detail) e.preventDefault();
       dragged = false;
     }
     rail.addEventListener('pointerdown', down);
@@ -67,7 +67,7 @@ function useGallery(track, gallery) {
       window.removeEventListener('pointercancel', finish);
       rail.removeEventListener('click', blockDragClick, true);
     };
-  }, [gallery, track]);
+  }, [gallery, track, filter]);
 
   function advance(direction) {
     const rail = track.current;
@@ -87,71 +87,52 @@ function followPointer(event) {
   badge.style.top = (event.clientY - rect.top) + 'px';
 }
 
-export default function ProjectsSection() {
-  const dialog = useRef(null);
+export default function ProjectsSection({ archive = false }) {
   const track = useRef(null);
-  const [gallery, setGallery] = useState(true);
-  const [project, setProject] = useState(null);
-  const { edges, advance } = useGallery(track, gallery);
-  function show(item) {
-    setProject(item);
-    dialog.current.showModal();
-    dialog.current.scrollTop = 0;
-  }
+  const [gallery, setGallery] = useState(!archive);
+  const [filter, setFilter] = useState('All');
+  const items = projects.filter(item => filter === 'All' || item.group === filter);
+  const { edges, advance } = useGallery(track, gallery && !archive, filter);
 
   return (
-    <section className="work wrap" id="projects" aria-labelledby="work-title">
-      <div className="work-curve" aria-hidden="true" />
+    <section className={archive ? 'work wrap archive' : 'work wrap'} id="projects" aria-labelledby="work-title">
+      {!archive && <div className="work-curve" aria-hidden="true" />}
       <div className="work-heading">
-        <h2 id="work-title">Selected work<sup>({String(projects.length).padStart(2, '0')})</sup></h2>
+        {archive ? <h1 id="work-title">All work<sup>({String(items.length).padStart(2, '0')})</sup></h1>
+          : <h2 id="work-title">Selected work<sup>({String(projects.length).padStart(2, '0')})</sup></h2>}
         <div className="modes" role="group" aria-label="Project layout">
           <button className="round" aria-label="Gallery view" aria-pressed={gallery} onClick={() => setGallery(true)}><LayoutGrid /></button>
           <button className="round" aria-label="List view" aria-pressed={!gallery} onClick={() => setGallery(false)}><List /></button>
         </div>
       </div>
-      <ol className={gallery ? 'gallery' : 'index'} ref={track} key={gallery}>
-        {projects.map((item, index) => (
+      {archive && <div className="filters" role="group" aria-label="Filter projects">
+        {['All', ...new Set(projects.map(item => item.group))].map(group =>
+          <button key={group} aria-pressed={filter === group} onClick={() => setFilter(group)}>{group}</button>)}
+      </div>}
+      <ol className={gallery ? 'gallery' : 'index'} ref={track} key={gallery + filter}>
+        {items.map((item, index) => (
           <li key={item.id}>
-            <button className="project" aria-haspopup="dialog" onClick={() => show(item)}>
+            <a className="project" draggable="false" href={'/work/' + item.slug + '/'}>
               <span className="number">{String(index + 1).padStart(2, '0')}</span>
               <span className="thumb" onPointerMove={gallery ? followPointer : undefined}>
-                <img src={'./projects/' + item.id + '.webp'} draggable="false" loading="lazy" alt="" />
+                <img src={'/projects/' + item.id + '.webp'} draggable="false" loading="lazy" alt="" />
                 {gallery && <span className="view" aria-hidden="true">View</span>}
               </span>
               <span className="project-name">{item.title}</span>
               <span className="category">{item.category}</span>
               <span className="round"><ArrowUpRight strokeWidth={1.5} /></span>
-            </button>
+            </a>
           </li>
         ))}
       </ol>
       <div className="work-bottom">
-        <a className="inline-link" href={github + '?tab=repositories'}>All repositories <ArrowUpRight /></a>
-        {gallery && <div className="directions">
+        {!archive ? <a className="inline-link" href="/work/">All work <ArrowUpRight /></a>
+         : <a className="inline-link" href={github + '?tab=repositories'}>All repositories <ArrowUpRight /></a>}
+        {gallery && !archive && <div className="directions">
           <button className="round" aria-label="Previous project" disabled={edges.start} onClick={() => advance(-1)}><ArrowLeft /></button>
           <button className="round" aria-label="Next project" disabled={edges.end} onClick={() => advance(1)}><ArrowRight /></button>
         </div>}
       </div>
-      <dialog data-lenis-prevent ref={dialog} className="detail" aria-labelledby="project-title"
-        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
-        <div className="detail-body">
-          <button className="round close" aria-label="Close project" onClick={() => dialog.current.close()}><X /></button>
-          {project && <>
-            <img src={'./projects/' + project.id + '.webp'} alt="" />
-            <div className="detail-copy">
-              <div className="label">{project.category}</div>
-              <h3 id="project-title">{project.title}</h3>
-              <p>{project.description}</p>
-              <p>{project.detail}</p>
-              <p className="tools">{project.tools}</p>
-              <div className="actions">
-                <a className="inline-link" href={github + '/' + project.repo}>GitHub <ArrowUpRight /></a>
-                {project.demo && <a className="inline-link" href={project.demo}>Live site <ArrowUpRight /></a>}
-              </div>
-            </div>
-          </>}
-        </div>
-      </dialog>
     </section>
   );
 }
