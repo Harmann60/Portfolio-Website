@@ -215,6 +215,11 @@ li { border-top: 1px solid #afbdc8; }
   transition: transform .45s;
 }
 .category { font-size: clamp(14px, 1.12vw, 19px); color: #3a4a5a; letter-spacing: -.02em; }
+.repo-stats, .repo-stats > span { display: flex; align-items: center; }
+.repo-stats { flex-wrap: wrap; gap: .35em 1em; margin-top: .65em; color: var(--ink); font-weight: 550; }
+.repo-stats > span { gap: .32em; white-space: nowrap; }
+.repo-stats svg { width: 1em; height: 1em; }
+.repo-stats .lucide-star { fill: #ffc356; }
 .project .round { border-color: #afbdc8; }
 @media (hover: hover) {
   .index .project:hover .project-name { transform: translateX(2%); }

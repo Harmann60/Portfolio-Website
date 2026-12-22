@@ -46,12 +46,12 @@ export const studies = {
   },
   birthday: {
     slug: 'happy-birthday', group: 'Websites', color: '#edc0bf',
-    summary: 'A personal birthday surprise turned into a web template anyone can customise.',
-    caption: 'Template walkthrough · sample message and artwork',
+    summary: 'An open-source birthday website that turns photos, a letter and shared memories into a gift.',
+    caption: 'Personalised greeting and live timer',
     problem: 'I wanted a birthday greeting that could hold a letter, photos and the little stories behind them. I also wanted someone else to be able to make their own version without building a site from scratch.',
-    solution: 'I arranged the page as a sequence of moments. An opening greeting leads to a personal note, a timeline and a gallery. Music and falling petals tie the sections together as the reader scrolls.',
-    insight: 'The template uses plain HTML, CSS and JavaScript. People can replace the message and media files and publish their own copy on a static host. The recording shows a sample greeting, while the live link opens a personalised version.',
-    tryIt: 'Scroll from the greeting to the story timeline. To make your own version, open the GitHub repository and follow the setup instructions.',
+    solution: 'I built the template around a full-screen greeting. Falling petals and a timer bring the opening photo to life. A scroll reveals a letter, a timeline of firsts and a photo gallery.',
+    insight: 'I kept the template in plain HTML, CSS and JavaScript. Anyone can fork the repository, change the date and greeting, swap in their own photos and publish it on Netlify without running a server.',
+    tryIt: 'Open the personalised version on Netlify and scroll to the timeline. To make your own, fork Happy Birthday on GitHub and follow the setup guide.',
   },
   sit: {
     slug: 'sit-student-kit', group: 'Websites', color: '#e0d4aa',
