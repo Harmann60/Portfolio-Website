@@ -205,8 +205,8 @@ li { border-top: 1px solid #afbdc8; }
   padding: clamp(18px, 2vw, 40px) 0;
 }
 .number { font: clamp(13px, 1vw, 19px) monospace; color: #435466; }
-.thumb { display: block; aspect-ratio: 1.68; overflow: hidden; border-radius: 4px; background: #cdddea; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s; }
+.thumb { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: #cdddea; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; transform-origin: center top; transition: transform .65s; }
 .project-name {
   margin-left: 4%;
   font-size: clamp(30px, 4vw, 74px);
@@ -218,7 +218,7 @@ li { border-top: 1px solid #afbdc8; }
 .project .round { border-color: #afbdc8; }
 @media (hover: hover) {
   .index .project:hover .project-name { transform: translateX(2%); }
-  .project:hover img { transform: scale(1.12); }
+  .project:hover img { transform: scale(1.02); }
   .project:hover .round { background: var(--ink); color: white; transform: rotate(45deg); }
 }
 
@@ -305,7 +305,6 @@ h3 { margin-top: 10px; font-size: clamp(34px, 5vw, 62px); }
   .work-heading { margin-bottom: 30px; }
   h2 { font-size: 11.9vw; }
   .project { grid-template-columns: 23% 1fr 30px; gap: 4px 3%; }
-  .thumb { aspect-ratio: 1.14; }
   .project-name { font-size: 6.1vw; }
   .project .round { border: none; width: 30px; }
   .category { font-size: clamp(11px, 3.2vw, 15px); }
@@ -386,7 +385,6 @@ h3 { margin-top: 10px; font-size: clamp(34px, 5vw, 62px); }
 .gallery .thumb {
   grid-area: 1 / 1 / 2 / -1;
   position: relative;
-  aspect-ratio: 1.55;
   margin-bottom: clamp(10px, 1vw, 20px);
   border-radius: 3px;
   cursor: grab;

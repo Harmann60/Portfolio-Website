@@ -18,10 +18,12 @@ function ScreenRecording({ project }) {
       if (!visible || document.hidden || !(override ?? !reduced.matches)) video.pause();
       else video.play().catch(() => { /* Playback can still start from the button. */ });
     }
+    // Keep the opening frame on screen until the visitor can see the walkthrough.
+    const threshold = override ? 0 : Math.min(.65, .7 * window.innerHeight / video.clientHeight);
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry.isIntersecting && entry.intersectionRatio >= threshold;
       sync();
-    }, { threshold: .12 });
+    }, { threshold });
     observer.observe(video);
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', sync);
@@ -52,7 +54,7 @@ function ScreenRecording({ project }) {
         <div className="device">
           <div className="bezel">
             <video ref={screen} aria-label={project.caption} src={'/demos/' + project.id + '.mp4#t=0.01'}
-              preload="auto" muted loop playsInline onPlay={() => setPlaying(true)}
+              poster={'/projects/' + project.id + '.webp'} preload="auto" muted loop playsInline onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)} onError={() => setError(true)} />
             {error && <a className="video-error" href={project.demo}>Preview unavailable. Open live site ↗</a>}
           </div>

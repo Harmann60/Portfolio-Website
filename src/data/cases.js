@@ -27,9 +27,9 @@ export const studies = {
     tryIt: 'Browse the reunion gallery, then open Membership to see how graduates can join the association.',
   },
   aio: {
-    slug: 'aio-world', group: 'Platforms', color: '#c1c3ed',
+    slug: 'aio-world', group: 'Platforms', color: '#b9d0ec',
     summary: 'One student workspace for revision, placement practice and semester planning.',
-    caption: 'Resource directory · finding Computer Networks notes',
+    caption: 'From the AiO World homepage to Computer Networks notes',
     problem: 'A student looking for one worked example can end up switching between a course portal, saved videos and a folder of PDFs. Finding the right resource often takes longer than working through the question.',
     solution: 'AiO World connects a searchable directory to subject guides, notes and practice questions. Students can start without an account, save resources on their device and move between study and placement prep.',
     insight: 'A search like “CN notes” should lead straight to a useful exercise. The Computer Networks guide asks the reader to predict how bandwidth changes delay before revealing the answer. The study sheet can then be downloaded for revision.',
