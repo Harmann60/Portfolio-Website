@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, List } from 'lucide-re
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { github, projects } from '../data/portfolio';
+import RepoStats from './RepoStats';
 
 function useGallery(track, gallery, filter) {
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -119,7 +120,10 @@ export default function ProjectsSection({ archive = false }) {
                 {gallery && <span className="view" aria-hidden="true">View</span>}
               </span>
               <span className="project-name">{item.title}</span>
-              <span className="category">{item.category}</span>
+              <span className="category">
+                {item.category}
+                {item.githubStats && <RepoStats project={item} />}
+              </span>
               <span className="round"><ArrowUpRight strokeWidth={1.5} /></span>
             </a>
           </li>

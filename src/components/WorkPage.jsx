@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink, Maximize, Menu, Monitor, Pause, Play, Smartphone, X } from 'lucide-react';
 import { github, projects, sections } from '../data/portfolio';
 import ProjectsSection from './ProjectsSection';
+import RepoStats from './RepoStats';
 import '../work.css';
 
 function ScreenRecording({ project }) {
@@ -115,7 +116,10 @@ function CaseStudy({ project }) {
         </div>
         <h1>{project.title}</h1>
         <div className="case-intro">
-          <p>{project.summary}</p>
+          <div>
+            <p>{project.summary}</p>
+            {project.githubStats && <RepoStats project={project} />}
+          </div>
           <div className="case-links">
             <a className="inline-link" href={github + '/' + project.repo} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight /></a>
             <LiveDemo project={project} />

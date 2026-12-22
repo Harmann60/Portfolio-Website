@@ -56,6 +56,7 @@ export const projects = [
     title: 'Happy Birthday',
     category: 'Open-source web template',
     repo: 'Happy-Birthday',
+    githubStats: { stars: 175, forks: 157 },
     demo: 'https://wesianhappybirthday.netlify.app/',
     tools: 'HTML, CSS, JavaScript',
   },
