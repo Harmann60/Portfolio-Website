@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
-import { sections, email, github } from '../data/portfolio';
-import { CopyEmail } from './ContactSection';
+import { sections, profiles } from '../data/portfolio';
+import { ContactDetails } from './ContactSection';
 
 export default function CommandPalette({ menu, paused, onPause }) {
   const [query, setQuery] = useState('');
   const close = () => menu.current.close();
-  const matches = [...sections, { id: 'github', label: 'GitHub' }].filter(({ label }) =>
+  const matches = [...sections, ...profiles].filter(({ label }) =>
     label.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
@@ -22,11 +22,11 @@ export default function CommandPalette({ menu, paused, onPause }) {
           }} />
         <nav aria-label="Quick links">
           {matches.map(({ id, label, href }) => (
-            <a key={id} onClick={close} href={href || github}>{label} <ArrowUpRight /></a>
+            <a key={id} onClick={close} href={href}>{label} <ArrowUpRight /></a>
           ))}
           {!matches.length && <p>No matching links</p>}
         </nav>
-        <div className="email"><a href={'mailto:' + email}>{email}</a><CopyEmail /></div>
+        <ContactDetails />
         {onPause && <button className="pause" onClick={onPause}>{paused ? 'Resume snowfall' : 'Pause snowfall'}</button>}
       </div>
     </dialog>

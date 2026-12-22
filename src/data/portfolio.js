@@ -1,7 +1,12 @@
 import { studies } from './cases.js';
 
 export const email = 'harmanjss10@gmail.com';
+export const phone = '+91 76508 76024';
 export const github = 'https://github.com/Harmann60';
+export const profiles = [
+  { id: 'github', label: 'GitHub', href: github },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/harman-jassal60/' },
+];
 
 export const sections = [
   { id: 'hero', label: 'Home', href: '/' },
