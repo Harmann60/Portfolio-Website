@@ -82,7 +82,7 @@ function workMotion() {
       scrollTrigger: { trigger: section, start: 'top 96%', once: true } });
   });
   gsap.from('.next-project img', {
-    scale: 1.25, ease: 'none',
+    scale: 1.04, ease: 'none',
     scrollTrigger: { trigger: '.next-project', start: 'top bottom', end: 'clamp(bottom 65%)', scrub: true },
   });
 }

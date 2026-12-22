@@ -103,7 +103,7 @@
   border-radius: 50%;
   background: #404959;
 }
-.bezel video { width: 100%; aspect-ratio: 16/10; display: block; background: #101316; }
+.bezel video { width: 100%; aspect-ratio: auto 16/10; display: block; background: #101316; }
 .bezel video:fullscreen { object-fit: contain; height: 100%; }
 .video-error { position: absolute; inset: 0; display: grid; place-items: center; color: white; }
 .base {
