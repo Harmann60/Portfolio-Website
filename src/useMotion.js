@@ -67,8 +67,23 @@ function editorialMotion() {
     yPercent: 58, opacity: 0, ease: 'power2.out',
     scrollTrigger: { trigger: 'footer', start: 'top 95%', end: 'clamp(top 46%)', scrub: true },
   });
-  gsap.to('.reading-progress', {
-    scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true },
+}
+
+function workMotion() {
+  gsap.from('.work-page h1', { y: 48, opacity: 0, duration: .78, ease: 'power4.out' });
+  if (!document.querySelector('.demo')) return;
+  gsap.from('.demo', { y: 42, opacity: 0, duration: .85, delay: .12, ease: 'power3.out', clearProps: 'transform,opacity' });
+  gsap.fromTo('.device', { scale: .94 }, {
+    scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '.demo', start: 'top 70%', end: 'top 12%', scrub: true },
+  });
+  gsap.utils.toArray('.story section').forEach(section => {
+    gsap.from(section, { y: 26, opacity: 0, duration: .75, ease: 'power3.out',
+      scrollTrigger: { trigger: section, start: 'top 96%', once: true } });
+  });
+  gsap.from('.next-project img', {
+    scale: 1.25, ease: 'none',
+    scrollTrigger: { trigger: '.next-project', start: 'top bottom', end: 'clamp(bottom 65%)', scrub: true },
   });
 }
 
@@ -77,8 +92,15 @@ export default function useMotion() {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const destroy = scrollEngine();
-      heroMotion();
-      editorialMotion();
+      if (document.querySelector('.hero')) {
+        heroMotion();
+        editorialMotion();
+      } else {
+        workMotion();
+      }
+      gsap.to('.reading-progress', {
+        scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true },
+      });
       return destroy;
     });
     return () => media.revert();

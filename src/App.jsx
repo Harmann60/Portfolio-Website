@@ -1,17 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu } from 'lucide-react';
 import useMotion from './useMotion';
+import WorkPage from './components/WorkPage';
 import HeroSection from './components/HeroSection';
 import ProjectsSection from './components/ProjectsSection';
 import ContactSection from './components/ContactSection';
 import CommandPalette from './components/CommandPalette';
 
-export default function App() {
+export default function App({ work, project }) {
   useMotion();
   const menu = useRef(null);
   const [away, setAway] = useState(false);
   const [paused, setPaused] = useState(false);
   const openMenu = () => menu.current.showModal();
+
+  // The browser can resolve the fragment before React has mounted the homepage.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting));
@@ -34,9 +45,9 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#projects">Skip to work</a>
+      <a className="skip" href={work ? "#content" : "#projects"}>Skip to content</a>
       <div className="reading-progress" aria-hidden="true" />
-      <main>
+      {work ? <WorkPage project={project} openMenu={openMenu} /> : <main>
         <HeroSection openMenu={openMenu} paused={paused} />
         <ProjectsSection />
         <section className="about wrap" id="about" aria-labelledby="about-title">
@@ -49,10 +60,10 @@ export default function App() {
             </div>
           </div>
         </section>
-      </main>
+      </main>}
       <ContactSection />
       {away && <button className="floating round" onClick={openMenu} aria-label="Open menu"><Menu /></button>}
-      <CommandPalette menu={menu} paused={paused} onPause={() => setPaused(!paused)} />
+      <CommandPalette menu={menu} paused={paused} onPause={work ? undefined : () => setPaused(!paused)} />
     </>
   );
 }

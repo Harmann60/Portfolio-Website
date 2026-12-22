@@ -186,7 +186,7 @@ img, svg { display: block; }
 
 /* Work index */
 .wrap { padding: clamp(72px, 9vw, 175px) max(6vw, (100vw - 1630px) / 2); }
-.work-heading, .foot, .actions { display: flex; align-items: center; justify-content: space-between; }
+.work-heading, .foot { display: flex; align-items: center; justify-content: space-between; }
 .work-heading { margin-bottom: 3.2vw; }
 h2, h3 { font-size: clamp(48px, 7.8vw, 145px); letter-spacing: -.075em; line-height: 1.08; font-weight: 540; }
 sup { font-size: .2em; font-weight: 500; letter-spacing: -.05em; margin-left: .6em; vertical-align: top; line-height: 2.2; }
@@ -227,7 +227,7 @@ li { border-top: 1px solid #afbdc8; }
 .about .label { margin-top: 1em; }
 .intro { font-size: clamp(30px, 4.1vw, 70px); letter-spacing: -.055em; line-height: 1.12; text-wrap: pretty; }
 .bio { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; margin-top: 3.8vw; }
-.bio p, .detail p { font-size: clamp(16px, 1.24vw, 21px); line-height: 1.6; letter-spacing: -.015em; }
+.bio p { font-size: clamp(16px, 1.24vw, 21px); line-height: 1.6; letter-spacing: -.015em; }
 footer.wrap {
   color: var(--ice);
   padding-bottom: 3vw;
@@ -279,14 +279,8 @@ dialog::backdrop { background: #071222a6; backdrop-filter: blur(8px); }
   background: var(--ice);
 }
 .close:hover { transform: rotate(90deg); }
-.detail-body > img { width: 100%; height: clamp(120px, 28svh, 275px); object-fit: cover; }
-.detail-copy, .palette > div { padding: clamp(22px, 3vw, 42px); }
-.detail .label { font-size: 11px; letter-spacing: .12em; }
+.palette > div { padding: clamp(22px, 3vw, 42px); }
 h3 { margin-top: 10px; font-size: clamp(34px, 5vw, 62px); }
-.detail p { font-size: 16px; margin-top: 16px; }
-.detail .tools { color: #455768; font-size: 14px; font-weight: 600; }
-.actions { margin-top: 24px; padding-top: 22px; border-top: 1px solid #ccd5dc; }
-.actions a { font-size: 16px; }
 
 .palette input { border-bottom: 1px solid #afbdc8; padding: 8px 0; width: 82%; }
 .palette nav { margin: 28px 0; }
@@ -445,7 +439,7 @@ h3 { margin-top: 10px; font-size: clamp(34px, 5vw, 62px); }
   .gallery .number { font-size: 11px; }
 }
 
-/* Slide-in navigation and project detail reveals. */
+/* Slide-in navigation. */
 .palette {
   margin: 0 0 0 auto;
   height: 100dvh;
@@ -478,10 +472,7 @@ h3 { margin-top: 10px; font-size: clamp(34px, 5vw, 62px); }
 .palette[open] nav a:nth-child(3) { animation-delay: .22s; }
 .palette[open] nav a:nth-child(4) { animation-delay: .27s; }
 .palette[open] nav a:nth-child(5) { animation-delay: .32s; }
-.detail[open] .detail-body > img { animation: uncover .65s cubic-bezier(.2,.75,.25,1); }
-.detail[open] .detail-copy { animation: link-up .5s .08s ease-out backwards; }
 .floating { z-index: 3; animation: pop .35s ease-out; }
 @keyframes pop { from { transform: scale(.35); opacity: 0; } }
 @keyframes drawer { from { transform: translateX(100%); } }
 @keyframes link-up { from { transform: translateY(20px); opacity: 0; } }
-@keyframes uncover { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }

@@ -19,13 +19,13 @@ function LocalTime() {
 export default function HeroSection({ openMenu, paused }) {
   return (
     <section className={paused ? 'hero paused' : 'hero'} id="hero" aria-labelledby="name">
-      <img src="./himalayas.webp" fetchPriority="high" alt="" className="landscape" />
+      <img src="/himalayas.webp" fetchPriority="high" alt="" className="landscape" />
       <div className="snow" aria-hidden="true" />
       <header className="masthead">
-        <a href="#hero" aria-label="Harman Jassal home"><img src="./son.svg" alt="Son Heung-min’s camera celebration" width="58" /></a>
+        <a href="#hero" aria-label="Harman Jassal home"><img src="/son.svg" alt="Son Heung-min’s camera celebration" width="58" /></a>
         <nav aria-label="Main">
-          {sections.slice(1).map(({ id, label }) => (
-            <a key={id} href={'#' + id}>{label}{id === 'contact' && <ArrowUpRight size={16} />}</a>
+          {sections.slice(1).map(({ id, label, href }) => (
+            <a key={id} href={href}>{label}{id === 'contact' && <ArrowUpRight size={16} />}</a>
           ))}
         </nav>
         <Sound />
