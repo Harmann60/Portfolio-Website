@@ -17,20 +17,20 @@ export const sections = [
 
 export const projects = [
   {
-    id: 'kalpa',
-    title: 'Kalpa',
-    category: 'Travel guide and trip planner',
-    repo: 'Kalpa',
-    demo: 'https://visit-kalpa.vercel.app/',
-    tools: 'React, Vite, GSAP, Lenis, OpenAI Responses API',
-  },
-  {
     id: 'relink',
     title: 'ReLink',
     category: 'Road recovery simulator',
     repo: 'ReLink',
     demo: 'https://relink-red.vercel.app/',
     tools: 'TypeScript, Leaflet, FastAPI, NetworkX',
+  },
+  {
+    id: 'msap',
+    title: 'MSAP Alumni',
+    category: 'Community platform',
+    repo: 'MSAP-Alumni',
+    demo: 'https://msap-alumni-portal.vercel.app/',
+    tools: 'React, Express, PostgreSQL, Nodemailer',
   },
   {
     id: 'haulsight',
@@ -41,12 +41,21 @@ export const projects = [
     tools: 'React, FastAPI, WebSockets, SQLite',
   },
   {
-    id: 'msap',
-    title: 'MSAP Alumni',
-    category: 'Community platform',
-    repo: 'MSAP-Alumni',
-    demo: 'https://msap-alumni-portal.vercel.app/',
-    tools: 'React, Express, PostgreSQL, Nodemailer',
+    id: 'kalpa',
+    title: 'Kalpa',
+    category: 'Travel guide and trip planner',
+    repo: 'Kalpa',
+    demo: 'https://visit-kalpa.vercel.app/',
+    tools: 'React, Vite, GSAP, Lenis, OpenAI Responses API',
+  },
+  {
+    id: 'birthday',
+    title: 'Happy Birthday',
+    category: 'Open-source web template',
+    repo: 'Happy-Birthday',
+    githubStats: { stars: 175, forks: 157 },
+    demo: 'https://wesianhappybirthday.netlify.app/',
+    tools: 'HTML, CSS, JavaScript',
   },
   {
     id: 'aio',
@@ -63,15 +72,6 @@ export const projects = [
     repo: 'ble-smart-campus-platform',
     demo: 'https://smart-campus-platform-identa.vercel.app/',
     tools: 'React, Vite, GSAP, Lenis',
-  },
-  {
-    id: 'birthday',
-    title: 'Happy Birthday',
-    category: 'Open-source web template',
-    repo: 'Happy-Birthday',
-    githubStats: { stars: 175, forks: 157 },
-    demo: 'https://wesianhappybirthday.netlify.app/',
-    tools: 'HTML, CSS, JavaScript',
   },
   {
     id: 'sit',
