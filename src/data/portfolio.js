@@ -17,6 +17,14 @@ export const sections = [
 
 export const projects = [
   {
+    id: 'kalpa',
+    title: 'Kalpa',
+    category: 'Travel guide and trip planner',
+    repo: 'Kalpa',
+    demo: 'https://visit-kalpa.vercel.app/',
+    tools: 'React, Vite, GSAP, Lenis, OpenAI Responses API',
+  },
+  {
     id: 'relink',
     title: 'ReLink',
     category: 'Road recovery simulator',
