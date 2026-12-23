@@ -51,10 +51,10 @@ export const projects = [
   {
     id: 'identa',
     title: 'Identa',
-    category: 'Smart campus prototype',
+    category: 'Smart campus simulator',
     repo: 'ble-smart-campus-platform',
     demo: 'https://smart-campus-platform-identa.vercel.app/',
-    tools: 'ESP32, Bluetooth LE, FastAPI, PostgreSQL',
+    tools: 'React, Vite, GSAP, Lenis',
   },
   {
     id: 'birthday',

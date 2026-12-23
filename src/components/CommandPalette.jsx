@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
-import { sections, profiles } from '../data/portfolio';
-import { ContactDetails } from './ContactSection';
+import { sections } from '../data/portfolio';
 
 export default function CommandPalette({ menu, paused, onPause }) {
   const [query, setQuery] = useState('');
   const close = () => menu.current.close();
-  const matches = [...sections, ...profiles].filter(({ label }) =>
+  const matches = sections.filter(({ label }) =>
     label.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
@@ -26,7 +25,6 @@ export default function CommandPalette({ menu, paused, onPause }) {
           ))}
           {!matches.length && <p>No matching links</p>}
         </nav>
-        <ContactDetails />
         {onPause && <button className="pause" onClick={onPause}>{paused ? 'Resume snowfall' : 'Pause snowfall'}</button>}
       </div>
     </dialog>

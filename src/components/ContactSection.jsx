@@ -26,7 +26,7 @@ function CopyButton({ value, label }) {
   );
 }
 
-export function ContactDetails() {
+function ContactDetails() {
   const number = phone.replaceAll(' ', '');
   return (
     <div className="contact-details">
