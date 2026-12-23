@@ -1,4 +1,13 @@
 export const studies = {
+  kalpa: {
+    slug: 'kalpa', group: 'Websites', color: '#d4ccdf',
+    summary: 'A photographic guide to Kalpa, Himachal Pradesh, where visitors can plan a trip around the season, their interests and the time they have.',
+    caption: 'Kalpa at dawn · building a two-day winter itinerary',
+    problem: 'A photograph of Kinner Kailash might be enough to make someone want to visit. Planning two days in Kalpa takes more work. Which walks fit the season? Where should you stay? How much time will you have to explore the village?',
+    solution: 'I grew up in Himachal Pradesh and wanted the guide to give visitors a feel for the village before they started planning. From the opening view, they can explore temple courtyards and orchard walks, compare stays on a map and build a day-by-day itinerary. Changing the season updates both the plan and the packing list.',
+    insight: 'KalpaGuide draws on the same walks, stays and festivals as the website. I built it to stream replies through the OpenAI Responses API. If a reply cannot start, the chat searches the guide directly and labels the result so visitors know where it came from.',
+    tryIt: 'Choose Build an itinerary on the homepage. Select 2 Days and switch from Sep–Nov to Dec–Mar. Compare the packing lists, then try Culture & Slow to see how the second day changes.',
+  },
   relink: {
     slug: 'relink', group: 'Simulations', color: '#a9d5c6',
     summary: 'Deciding which road to reopen first when a flood or landslide cuts off hospital access.',
