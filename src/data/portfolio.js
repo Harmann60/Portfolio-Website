@@ -49,6 +49,14 @@ export const projects = [
     tools: 'React, Vite, GSAP, Lenis, OpenAI Responses API',
   },
   {
+    id: 'nako',
+    title: 'Nako',
+    category: 'Interactive village guide',
+    repo: 'Nako',
+    demo: 'https://visit-nako.vercel.app/',
+    tools: 'React, Vite, Leaflet, GSAP, Lenis',
+  },
+  {
     id: 'birthday',
     title: 'Happy Birthday',
     category: 'Open-source web template',
