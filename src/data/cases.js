@@ -8,6 +8,15 @@ export const studies = {
     insight: 'KalpaGuide draws on the same walks, stays and festivals as the website. I built it to stream replies through the OpenAI Responses API. If a reply cannot start, the chat searches the guide directly and labels the result so visitors know where it came from.',
     tryIt: 'Choose Build an itinerary on the homepage. Select 2 Days and switch from Sep–Nov to Dec–Mar. Compare the packing lists, then try Culture & Slow to see how the second day changes.',
   },
+  nako: {
+    slug: 'nako', group: 'Websites', color: '#bcd6d1',
+    summary: 'An interactive guide to Nako in Kinnaur, with village walks, a layered map and a trip planner that remembers your favourite stays.',
+    caption: 'From Nako Lake to a shortlist of homestays',
+    problem: 'A traveller might find a homestay near Nako Lake, switch to a map to check the walk to the monastery, then lose the listing. I wanted visitors to be able to explore the village and come back to the places they had picked.',
+    solution: 'I traced the mountain ridge in the opening panorama so the Nako lettering slips behind the peaks as you scroll. From there, visitors can explore four field guides, switch map layers and browse a photo journal by subject.',
+    insight: 'The stay directory keeps the accommodation type in the URL, so a filtered list is easy to share. The browser saves bookmarks, itinerary choices and packing progress. Visitors can copy the plan, including links to their shortlisted stays, without creating an account.',
+    tryIt: 'Open Stays, choose Homestays and bookmark two places. Select Plan your trip and look for Saved stays beside the itinerary. Tick a packing item, then reload to see what the guide remembers.',
+  },
   relink: {
     slug: 'relink', group: 'Simulations', color: '#a9d5c6',
     summary: 'Deciding which road to reopen first when a flood or landslide cuts off hospital access.',
