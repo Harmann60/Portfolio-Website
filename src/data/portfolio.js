@@ -29,7 +29,7 @@ export const projects = [
     title: 'MSAP Alumni',
     category: 'Community platform',
     repo: 'MSAP-Alumni',
-    demo: 'https://msap-alumni-portal.vercel.app/',
+    demo: 'https://alumni-msap-assn.vercel.app/',
     tools: 'React, Express, PostgreSQL, Nodemailer',
   },
   {
