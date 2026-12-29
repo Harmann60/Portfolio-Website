@@ -38,7 +38,7 @@ export const studies = {
   msap: {
     slug: 'msap-alumni', group: 'Platforms', color: '#d5c6e2',
     summary: 'A shared home for generations of Manipuri students who studied in Pune.',
-    caption: 'Alumni portal · association news and events',
+    caption: 'MSAP’s first state reunion and community news',
     problem: 'Graduates move cities and lose touch with their batchmates. The association needed a public place to share reunions and news, as well as a way to check who joins its alumni network.',
     solution: 'The portal separates public stories and events from member accounts. Alumni apply with their college and batch details. Administrators review the application, and the server emails the applicant when a decision is made.',
     insight: 'Submitting an application and joining the directory are two separate steps. The review queue gives administrators a chance to resolve missing information before a profile becomes a member record.',
