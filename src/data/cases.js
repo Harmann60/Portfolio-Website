@@ -19,12 +19,12 @@ export const studies = {
   },
   relink: {
     slug: 'relink', group: 'Simulations', color: '#b1c8e2',
-    summary: 'A road recovery simulator that revises repair priorities as new closures change who can reach a hospital.',
-    caption: 'Kinnaur snow drill · a new closure and a second hospital',
-    problem: 'A crew is clearing Peo town road when snow blocks the link to the hospital. Should the crew clear that link next? What if a second hospital opens at Peo junction?',
-    solution: 'Our team modelled road networks in Kinnaur and Pune. ReLink compares repair orders by adding up the hours each resident spends without a hospital route. During a live drill, the browser keeps crews on jobs already underway and recalculates the remaining work. You can inspect the reasoning or test your own order.',
-    insight: 'In the Kinnaur snow drill, closing Hospital link at hour two leaves 8,500 people cut off at hour three. With a second hospital at Peo junction, that figure falls to 3,370 and Chini approach becomes the next priority. The roads follow real geography. The closures, populations and hospital sites are simulated.',
-    tryIt: 'Open Live drill, move the clock to hour 2 and close Hospital link. Under Access, select Peo junction, then advance to the next completion. For a different scenario, open Live drill in Pune floods and choose History to replay three stages of the July 2024 floods.',
+    summary: 'With one snowplough and four blocked roads, which road would you clear first? ReLink shows how your choice affects each village’s access to a hospital.',
+    caption: 'Kalpa snow exercise · Peo town road or Chini approach?',
+    problem: 'In the Kalpa exercise, snowfall cuts 6,770 people off from hospital care. The snowplough can reach only two of the four blocked roads. Which one should it clear first if there’s an emergency in Chungling?',
+    solution: 'Our team built a simulator that checks hospital routes after each repair. It counts one person-hour of isolation for each hour someone has no route. The Operations model also accounts for the time crews spend travelling, inspecting roads and resting between shifts.',
+    insight: 'Clearing Peo town road first minimises the total wait, but Chungling waits 15 hours. Starting with Chini approach brings that down to 5 hours 20 minutes and adds 23,416.5 person-hours of isolation across the network. The roads follow real geography. The closures, populations, hospital locations and repair times are simulated.',
+    tryIt: 'Open Guided exercise on the Kalpa homepage. Select Skip twice, then choose Peo town road. Watch the routes reopen and compare the emergency plan at the “Who waits longer?” step. Select Take control to try your own plan in Operations.',
   },
   haulsight: {
     slug: 'haulsight', group: 'Simulations', color: '#e2bea0',

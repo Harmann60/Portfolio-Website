@@ -22,7 +22,7 @@ export const projects = [
     category: 'Road recovery simulator',
     repo: 'ReLink',
     demo: 'https://relink-red.vercel.app/',
-    tools: 'TypeScript, Leaflet, FastAPI, NetworkX',
+    tools: 'React, TypeScript, Leaflet, FastAPI, NetworkX',
   },
   {
     id: 'msap',
